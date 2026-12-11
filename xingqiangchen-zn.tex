@@ -6,7 +6,7 @@
 \usepackage{gensymb}
 \usepackage[left=0.55in,top=0.45in,right=0.55in,bottom=0.5in]{geometry} % Document margins
 \usepackage{xeCJK} % 中文支持（XeLaTeX）
-\setCJKmainfont{PingFang SC}
+\setCJKmainfont{Noto Sans CJK SC}
 \usepackage{url}
 \usepackage[colorlinks=true,urlcolor=linkblue,linkcolor=linkblue,breaklinks=true]{hyperref}
 \usepackage{xcolor}
@@ -83,14 +83,15 @@
 
 \begin{rSection}{工作经历}
 
-\begin{rSubsection}{\textbf{编译器\&工具链专家，知存算力（Witmem / ByteDance）}}{杭州，中国}
-{\textbf{编译器 / Palladium 验证}}{2025年12月10日 - 至今}
-\item {负责存算芯片产品线编译器与 Palladium 仿真验证，覆盖模型编译、指令生成、芯片执行及 Emulation 缺陷定位。}\\
-\item {完成 Palladium 软件 Bring-up：Compiler 输出在仿真器上运行，结合 GDB 在仿真模型、芯片与系统软件层做联合调试。}\\
-\item {实现{\textbf{CIM-MLIR}}异构编译器：PyTorch/TensorFlow/ONNX 经 TOSA/StableHLO 映射至 CPU、GPU 与 CIM，含前端、图划分、硬件后端与运行时。}\\
-\item {实现代价驱动图划分与 CIMHigh/Mid/Low 三级 IR；用 OR-Tools 分配 Die/L2/L0 资源，生成可烧录{\textbf{config.bin}}、权重{\textbf{map.bin}}，以及 GPU PTX 与 LLVM 主机代码。}\\
-\item {实现跨设备运行时：分设备执行器、统一内存、计算与传输重叠及三级缓冲；提供 C++/Python 接口及延迟、利用率、传输开销统计。}\\
-\item {实现{\textbf{GRC-PIM}}：PIM 上基于 drift gating 与 GEMV 复用的残差校准及软判决纠错，投稿 {\textit{npj Unconventional Computing}}（详见发表论文）。}\\
+\begin{rSubsection}{\textbf{AI 编译器\&工具链专家，字节跳动}}{杭州，中国}
+{\textbf{编译器 / 集群通信 / 内存优化 / Palladium 验证}}{2025年12月10日 - 至今}
+\item {\textbf{总体职责}：负责存算芯片产品线编译器与 Palladium 仿真验证，覆盖模型编译、指令生成、芯片执行及 Emulation 缺陷定位全链路。}\\
+\item {\textbf{异构编译器（CIM-MLIR）}：PyTorch/TensorFlow/ONNX 经 TOSA/StableHLO 映射至 CPU、GPU 与 CIM，含前端、代价驱动图划分、CIMHigh/Mid/Low 三级 IR 与硬件后端；用 OR-Tools 分配 Die/L2/L0 资源，生成可烧录{\textbf{config.bin}}、权重{\textbf{map.bin}}，以及 GPU PTX 与 LLVM 主机代码。}\\
+\item {{\textbf{CCL 集合通信库（Collective Communication Library，从 0 开发）}}：为集群编译自研 AllReduce、AllGather、ReduceScatter 等集合通信原语及其带类型的 IR 语义，建模通信域拓扑、本地负载契约与执行依赖，使通信成为编译期可分析、可 Lowering 的对象，而非对现有通信库的简单适配。}\\
+\item {\textbf{大模型 NPU 推理内存分配优化}：面向新一代 NPU（HBF 显存，定位对标 HBM）设计大模型推理内存分配方案，涵盖静态内存规划、显存池化与算子间内存复用，统一管理 KV-Cache 与中间张量的布局与生命周期；芯片尚未 tape-out，暂无芯片实测数据。}\\
+\item {\textbf{集群编译与运行时}：将自研通信库纳入集群编译链路，实现多卡/多节点通信 Lowering、缓冲与生命周期管理及计算-通信重叠；配套跨设备运行时——分设备执行器、统一内存、三级缓冲，提供 C++/Python 接口及延迟、利用率、传输开销统计，支撑分布式训练与推理。}\\
+\item {\textbf{Palladium 验证}：完成软件 Bring-up，Compiler 输出在仿真器上运行，结合 GDB 在仿真模型、芯片与系统软件层做联合调试。}\\
+\item {\textbf{学术输出}：实现{\textbf{GRC-PIM}}——PIM 上基于 drift gating 与 GEMV 复用的残差校准及软判决纠错，投稿 {\textit{npj Unconventional Computing}}（详见发表论文）。}\\
 \end{rSubsection}
 
 \begin{rSubsection}{\textbf{高级AI编译器工程师，亿铸智能}}{杭州，中国}
@@ -111,13 +112,6 @@
 \item {开源 {\textbf{Secret-Learn}}：sklearn 兼容 API × 联邦学习／秘密分享／分割学习三种模式，JAX 加速，并与 SecretFlow 集成，PyPI 发布。 \repo{Secret-Learn}{https://github.com/chenxingqiang/Secret-Learn}}\\
 \item {申请 {\textbf{3 项}}发明专利（均已公开，可检索）：}\\
 \item {基于秘密分享的纵向联邦线性支持向量分类方法 \repo{CN114925786A}{https://patents.google.com/patent/CN114925786A/en}；随机森林训练方法及装置 \repo{CN114997345A}{https://patents.google.com/patent/CN114997345A/en}；用于联邦学习的数据处理方法及装置 \repo{CN115130681A}{https://patents.google.com/patent/CN115130681A/en}。}\\
-\end{rSubsection}
-
-\begin{rSubsection}{\textbf{T7 算法工程专家，百图生科}}{北京，中国}
-{\textbf{算法工程组}}{2021年9月 - 2021年12月}
-\item {构建生物信息学工具链与数据平台，统一大规模生物数据的管理、检索与分析流程，支撑序列分析、结构预测与功能注释。}\\
-\item {搭建蛋白质结构预测模型评估流程（含 AlphaFold 系列），为药物设计提供结构输入。}\\
-\item {获 {\textbf{2 项}}软件著作权：生信工具自动化平台（2021SR2004464）、生物医药信息平台（2021SR1862397）；开源 AlphaFold2 代码解析与学习资源（26 stars） \repo{alphafold2-codecs}{https://github.com/chenxingqiang/alphafold2-codecs}。}\\
 \end{rSubsection}
 
 \begin{rSubsection}{\textbf{高级算法工程师，Yalla集团(纽交所: YALA)}}{杭州，中国}

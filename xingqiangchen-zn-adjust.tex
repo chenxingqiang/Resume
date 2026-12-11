@@ -6,7 +6,7 @@
 \usepackage{gensymb}
 \usepackage[left=0.55in,top=0.45in,right=0.55in,bottom=0.5in]{geometry} % Document margins
 \usepackage{xeCJK} % 中文支持（XeLaTeX）
-\setCJKmainfont{PingFang SC}[BoldFont=PingFang SC, BoldFeatures={FakeBold=2.5}]
+\setCJKmainfont{Noto Sans CJK SC}[BoldFont=Noto Sans CJK SC, BoldFeatures={FakeBold=2.5}]
 \usepackage{url}
 \usepackage[colorlinks=true,urlcolor=linkblue,linkcolor=linkblue,breaklinks=true]{hyperref}
 \usepackage{xcolor}
@@ -74,7 +74,7 @@
   \item {\bf Secret-Learn}：隐私保护机器学习库，覆盖联邦学习／秘密分享／分割学习，PyPI 发布。 \repo{Secret-Learn}{https://github.com/chenxingqiang/Secret-Learn}
   \item {\bf YouTube-DNN-RecSys}：YouTube 风格召回与排序的 TensorFlow + Spark 实现（60 stars）。 \repo{YouTube-DNN-RecSys}{https://github.com/chenxingqiang/YouTube-DNN-RecSys}
   \item {\bf Research CLI}：面向科研工作流的命令行 AI 工具，多模型供应商与 MCP 集成。 \repo{iechor-research/research-cli}{https://github.com/iechor-research/research-cli}
-  \item {\bf Questions-Gen}：数学竞赛题目生成（Qwen3-14B、GRPO、蒸馏），含 CLI 与 Hugging Face 权重。 \repo{GenQuestion}{https://github.com/chenxingqiang/GenQuestion}
+  \item {\bf Questions-Gen}：数学竞赛题目生成（Qwen3-14B、GRPO、蒸馏），含 CLI 与 Hugging Face 权重。 \repo{GenQuestionProblem}{https://github.com/chenxingqiang/GenQuestion}
   \item {{\bf 架构附录}：上述 7 个开源项目的系统架构图（US Letter，与正文页面尺寸相同，见 \nolinkurl{docs/architecture/}）。}
 \end{itemize}
 
@@ -83,14 +83,15 @@
 
 \begin{rSection}{工作经历}
 
-\begin{rSubsection}{编译器\&工具链专家，知存算力（Witmem / ByteDance）}{杭州，中国}
-{\textbf{编译器 / Palladium 验证}}{2025年12月10日 - 至今}
-\item {负责存算芯片产品线编译器与 Palladium 仿真验证，覆盖模型编译、指令生成、芯片执行及 Emulation 缺陷定位。}\\
-\item {完成 Palladium 软件 Bring-up：Compiler 输出在仿真器上运行，结合 GDB 在仿真模型、芯片与系统软件层做联合调试。}\\
-\item {实现{\textbf{CIM-MLIR}}异构编译器：PyTorch/TensorFlow/ONNX 经 TOSA/StableHLO 映射至 CPU、GPU 与 CIM，含前端、图划分、硬件后端与运行时。}\\
-\item {实现代价驱动图划分与 CIMHigh/Mid/Low 三级 IR；用 OR-Tools 分配 Die/L2/L0 资源，生成可烧录{\textbf{config.bin}}、权重{\textbf{map.bin}}，以及 GPU PTX 与 LLVM 主机代码。}\\
-\item {实现跨设备运行时：分设备执行器、统一内存、计算与传输重叠及三级缓冲；提供 C++/Python 接口及延迟、利用率、传输开销统计。}\\
-\item {实现{\textbf{GRC-PIM}}：PIM 上基于 drift gating 与 GEMV 复用的残差校准及软判决纠错，投稿 {\textit{npj Unconventional Computing}}（详见发表论文）。}\\
+\begin{rSubsection}{\textbf{AI 编译器\&工具链专家，字节跳动}}{杭州，中国}
+{\textbf{编译器 / 集群通信 / 内存优化 / Palladium 验证}}{2025年12月10日 - 至今}
+\item {\textbf{总体职责}：负责存算芯片产品线编译器与 Palladium 仿真验证，覆盖模型编译、指令生成、芯片执行及 Emulation 缺陷定位全链路。}\\
+\item {\textbf{异构编译器（CIM-MLIR）}：PyTorch/TensorFlow/ONNX 经 TOSA/StableHLO 映射至 CPU、GPU 与 CIM，含前端、代价驱动图划分、CIMHigh/Mid/Low 三级 IR 与硬件后端；用 OR-Tools 分配 Die/L2/L0 资源，生成可烧录{\textbf{config.bin}}、权重{\textbf{map.bin}}，以及 GPU PTX 与 LLVM 主机代码。}\\
+\item {{\textbf{CCL 集合通信库（Collective Communication Library，从 0 开发）}}：为集群编译自研 AllReduce、AllGather、ReduceScatter 等集合通信原语及其带类型的 IR 语义，建模通信域拓扑、本地负载契约与执行依赖，使通信成为编译期可分析、可 Lowering 的对象，而非对现有通信库的简单适配。}\\
+\item {\textbf{大模型 NPU 推理内存分配优化}：面向新一代 NPU（HBF 显存，定位对标 HBM）设计大模型推理内存分配方案，涵盖静态内存规划、显存池化与算子间内存复用，统一管理 KV-Cache 与中间张量的布局与生命周期；芯片尚未 tape-out，暂无芯片实测数据。}\\
+\item {\textbf{集群编译与运行时}：将自研通信库纳入集群编译链路，实现多卡/多节点通信 Lowering、缓冲与生命周期管理及计算-通信重叠；配套跨设备运行时——分设备执行器、统一内存、三级缓冲，提供 C++/Python 接口及延迟、利用率、传输开销统计，支撑分布式训练与推理。}\\
+\item {\textbf{Palladium 验证}：完成软件 Bring-up，Compiler 输出在仿真器上运行，结合 GDB 在仿真模型、芯片与系统软件层做联合调试。}\\
+\item {\textbf{学术输出}：实现{\textbf{GRC-PIM}}——PIM 上基于 drift gating 与 GEMV 复用的残差校准及软判决纠错，投稿 {\textit{npj Unconventional Computing}}（详见发表论文）。}\\
 \end{rSubsection}
 
 \begin{rSubsection}{高级AI编译器工程师，亿铸智能}{杭州，中国}
