@@ -83,24 +83,25 @@ Xiamen University, Department of Physics and Engineering
 
 \begin{rSection}{Experience}
 
-\begin{rSubsection}{\textbf{Compiler \& Toolchain Expert, Witmem Technology (ByteDance)}}{Hangzhou, China}
-{\textbf{Compiler / Palladium Verification}}{Dec. 10, 2025 - Present}
-\item {Owned the product-line compiler and Palladium emulation for a CIM chip: model compile, codegen, on-chip execution, and defect isolation on the emulator.}\\
-\item {Brought up software on Palladium: ran compiler output on the emulator and jointly debugged with GDB across the simulation model, silicon, and system software.}\\
-\item {Implemented {\textbf{CIM-MLIR}}: PyTorch/TensorFlow/ONNX lowered via TOSA/StableHLO to CPU, GPU, and CIM, covering frontend, graph partition, hardware backend, and runtime.}\\
-\item {Implemented cost-driven graph partition and CIMHigh/Mid/Low IR; used OR-Tools for Die/L2/L0 allocation; emitted burnable {\textbf{config.bin}}, weight {\textbf{map.bin}}, GPU PTX, and LLVM host code.}\\
-\item {Implemented a cross-device runtime: per-device executors, unified memory, compute/transfer overlap and triple buffering; C++/Python APIs with latency, utilization, and transfer-cost counters.}\\
-\item {Implemented {\textbf{GRC-PIM}}: drift-gated, GEMV-reusing residual calibration and soft-decision error correction for PIM; submitted to \textit{npj Unconventional Computing} (see Publications).}\\
+\begin{rSubsection}{\textbf{AI Compiler \& Toolchain Expert, ByteDance}}{Hangzhou, China}
+{\textbf{Compiler / Cluster Communication / Memory Optimization / Palladium Verification}}{Dec. 10, 2025 - Present}
+\item {\textbf{Scope}: owned the CIM product-line compiler and Palladium emulation: model compile, codegen, on-chip execution, and defect isolation.}\\
+\item {\textbf{Heterogeneous compiler (CIM-MLIR)}: PyTorch/TensorFlow/ONNX lowered via TOSA/StableHLO to CPU, GPU, and CIM; frontend, cost-driven graph partition, CIMHigh/Mid/Low IR, hardware backend; OR-Tools Die/L2/L0 allocation; emitted burnable \textbf{config.bin}, weight \textbf{map.bin}, GPU PTX, and LLVM host code.}\\
+\item {\textbf{CCL (Collective Communication Library, built from scratch)}: built AllReduce/AllGather/ReduceScatter primitives with typed IR semantics for cluster compilation (topology, load contracts, execution dependencies), making communication compile-time analyzable and lowerable, not a thin adaptation of an existing library.}\\
+\item {\textbf{LLM inference memory allocation on NPU}: static memory planning, memory pooling, and inter-operator memory reuse for a new-generation NPU with HBF memory (HBM-class); silicon not yet taped out, no chip-level measurements.}\\
+\item {\textbf{Cluster compilation \& runtime}: integrated the in-house library into cluster compilation: multi-device communication lowering, buffer/lifetime management, compute-communication overlap; cross-device runtime (per-device executors, unified memory, triple buffering, C++/Python latency/utilization counters) for distributed training and inference.}\\
+\item {\textbf{Palladium verification}: brought up software on the emulator and jointly debugged with GDB across the simulation model, silicon, and system software.}\\
+\item {\textbf{Academic output}: implemented \textbf{GRC-PIM} — drift-gated, GEMV-reusing residual calibration with soft-decision error correction for PIM; submitted to \textit{npj Unconventional Computing}.}\\
 \end{rSubsection}
 
 \begin{rSubsection}{\textbf{Senior AI Compiler Engineer, Yizhu Tech Ltd.}}{Hangzhou, China}
 {\textbf{R\&D Department}}{Sep. 2022 - Dec. 2025}
-\item {Led \textbf{YiRage Persistent Kernel (YPK)}, compiling end-to-end LLM decode into a single megakernel; \textbf{1.2×–6.7×} end-to-end latency gain over a PyTorch eager baseline on Llama2-7B, single A100 (varies with batch and sequence length).}\\
+\item {Led \textbf{YiRage Persistent Kernel (YPK)}, compiling end-to-end LLM decode into a single megakernel; \textbf{1.2×–6.7×} end-to-end latency gain over a PyTorch eager baseline on Llama2-7B, single A100 (varies with batch/seq. length).}\\
 \item {Implemented fused operators (RMSNorm+Linear, GQA) and a persistent execution model, cutting kernel-launch and intermediate-tensor round trips; largest gains on the batch=1 decode path.}\\
 \item {Built the scheduling layer and integrated Triton and FlashInfer kernels; multi-GPU scaling validated up to \textbf{8} devices with NVSHMEM-backed tensors.}\\
 \item {Developed graph compilation and auto-tuning: kernel parameter search and KV-cache-friendly memory layout to reduce memory traffic.}\\
 \item {Filed \textbf{2} invention patents; delivered the stack into \textbf{2} datacenter customer PoCs.}\\
-\item {Owned the LLVM backend Target and complex-ISA support for the in-house SoC, driving backend standardization and the software ecosystem.}\\
+\item {Owned the in-house SoC's LLVM backend target and complex-ISA support, driving standardization and ecosystem.}\\
 \item {Built model-conversion and operator-level evaluation: integrated TVM, ONNX, MLCommons, TensorFlow/PyTorch into \textbf{YZlite}, reporting Cycles/MACs and multi-chip benchmarks. \repo{ReRAM-Labs/yzlite}{https://github.com/ReRAM-Labs/yzlite}}\\
 \end{rSubsection}
 
@@ -164,7 +165,7 @@ Xiamen University, Department of Physics and Engineering
   \item {{\bf Meritorious Winner}, Mathematical Contest in Modeling (MCM/COMAP), 2013.}\\
   \item {{\bf 6th} worldwide, International Solar Decathlon Competition, 2013.}\\
   \item {Ranks {\bf 57} and {\bf 32} of 1739 teams, IEEE ICDM Global Meteorological AI Challenge, 2018.}\\
-  \item {{\bf Second Prize}, 8th CCF Open Source Innovation Competition — Open Source GPU Innovation Ecosystem Regular Season S1, GPU Operator Optimization Challenge (CCF/ODTC), 2025. \href{https://www.ccf.org.cn/Media_list/ccfosc/2025-12-26/855561.shtml}{\small CCF announcement}}\\
+  \item {{\bf Second Prize}, 8th CCF Open Source Innovation Competition, GPU Operator Optimization Challenge (Regular Season S1), 2025. \href{https://www.ccf.org.cn/Media_list/ccfosc/2025-12-26/855561.shtml}{\small CCF announcement}}\\
   \item {Judge, first screening, Best Practices of Applied Algorithms, 2021.}\\
 \end{rSubsection}
 
