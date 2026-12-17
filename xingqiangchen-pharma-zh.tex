@@ -1,0 +1,169 @@
+% 陈星强 · AI 制药数据平台方向简历（中文）
+% 以《ATH 数据平台专家 / 负责人（AI 制药）面试 PPT》为主体内容；不改动既有简历文件。
+% 编译：xelatex xingqiangchen-pharma-zh.tex（需运行两次以生成链接）
+
+\documentclass{resume}
+
+\usepackage{enumitem}
+\usepackage[left=0.55in,top=0.45in,right=0.55in,bottom=0.5in]{geometry}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Sans CJK SC}[BoldFont=Noto Sans CJK SC, BoldFeatures={FakeBold=2.5}]
+\usepackage{array}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{20,80,150}
+\usepackage{url}
+\usepackage[colorlinks=true,urlcolor=linkblue,linkcolor=linkblue,breaklinks=true]{hyperref}
+\newcommand{\repo}[2]{\href{#2}{\small\nolinkurl{#1}}}
+\renewcommand{\baselinestretch}{1}
+
+\name{陈星强 Xingqiang Chen}
+\address{杭州，中国}
+\address{+86 150-0133-4125 \\ joy6677@outlook.com \\ github.com/chenxingqiang}
+
+\begin{document}
+
+\begin{rSection}{求职意向}
+{应聘 {\bf ATH 数据平台专家 / 负责人（AI 制药）}：AI 制药数据平台 $\cdot$ 模型训练与推理平台 $\cdot$ 多中心数据协作。}
+\end{rSection}
+
+\begin{rSection}{个人概述}
+{理论物理与生物物理背景，做过 AI 制药数据平台，也做过千万级数据工程、模型训练平台和 LLM 推理编译器。与岗位直接对应的能力有五项：}
+\begin{itemize}[leftmargin=0.6em, itemsep=0.1em]
+  \item {\bf 制药环节}：在百图生科负责生物算法数据平台（统一规范、处理流程、检索框架），为 AlphaFold 系结构预测模型搭建评估流水线，供下游药物设计；开源 AlphaFold / Boltz 微调框架与结构预测推理服务。
+  \item {\bf 数据组织}：批、流、服务三层分开的数据架构，支撑 {\bf 1,000 万+} 行为记录、峰值 {\bf 100 万 QPS}、P99 {\bf < 50ms}。
+  \item {\bf 模型训练}：部署 Klever 训练平台（K8s / Kubeflow、TensorFlow 分布式），多模型并行迭代，A/B 测试 CTR {\bf +28\%}、CVR {\bf +35\%}。
+  \item {\bf 模型推理}：YiRage 把 LLM 推理编译为持久化内核，Llama2-7B 相对 PyTorch eager 延迟缩减 {\bf 1.2×–6.7×}（单卡 A100）。
+  \item {\bf 多中心合规}：联邦学习落地 {\bf 20+} 金融机构，MPC 支持 {\bf 8 家}银行联合建模；{\bf 5 项}发明专利（3 项已公开）。
+\end{itemize}
+\end{rSection}
+
+\begin{rSection}{核心能力}
+ \item {\bf 制药与生物数据}：序列 / MSA / PDB 结构数据；公共组学芯片（TCGA / GEO）；文献与功能注释；结构预测模型评估流水线。
+ \item {\bf 数据平台与治理}：Spark、Flink、Hadoop；统一数据规范；元数据、版本、血缘、质量报告；特征与样本版本化。
+ \item {\bf 模型训练与推理}：PyTorch、TensorFlow、ONNX；Kubernetes / Kubeflow；Transformers、KV-Cache、量化、批处理与调度；gRPC、Docker、Kubernetes 部署。
+ \item {\bf 编译器与异构算力}：MLIR、LLVM 后端、TVM、算子融合、成本建模、自动调优；Palladium 仿真验证。
+ \item {\bf 多中心协作}：同态加密联邦学习、MPC、秘密分享、切分学习。{\bf 编程语言}：Python、C++（主要）；CUDA、Java、Scala、Go。
+\end{rSection}
+
+\begin{rSection}{制药环节经验对照}
+{\small
+\begin{tabular}{@{}p{1.05in}p{1.55in}p{1.3in}p{2.75in}@{}}
+\hline
+{\bf 环节} & {\bf 数据} & {\bf 模型} & {\bf 我的经验} \\ \hline
+靶点发现 & 基因组、文献、组学 & 文本抽取、图网络 & 功能注释工具链（百图生科） \\
+结构预测 & 序列、MSA、PDB & AlphaFold 类模型 & 数据平台 + 评估流水线；开源微调框架 \\
+分子生成 & SMILES、反应数据 & 生成模型 & 未做过 \\
+ADMET 与成药性 & 化合物、测定数据 & GNN、表格模型 & 开源框架内有任务配置，未在生产验证 \\
+合成与湿实验 & 实验记录、ELN & 以规则为主 & 未做过 \\
+实验数据回流 & 实验结果、标注 & 特征库、版本管理 & 数据平台：规范、处理、检索 \\
+\hline
+\end{tabular}}
+\end{rSection}
+
+\begin{rSection}{AI 制药相关项目}
+
+\begin{rSubsection}{\textbf{生物算法数据平台与结构预测评估流水线}}{百图生科 · T7 算法工程专家}
+{\textbf{2021年9月 - 2021年12月}}{}
+\item {把序列、结构、组学、文献注释等数据源接进一个平台：统一数据规范，设计处理流程与检索框架，供生信工具链和结构预测系统调用，使用方是药物设计、生物学与算法团队。}\\
+\item {为 AlphaFold 系结构预测模型搭建评估流水线：序列 $\rightarrow$ MSA $\rightarrow$ 预测 $\rightarrow$ 结构验证 $\rightarrow$ 质量评估，输出作为下游药物设计的结构输入；并把生信工具链（序列分析、功能注释、结构预测与验证）整合为统一入口。}\\
+\item {产出：软件著作权 2 项——生信工具自动化平台（2021SR2004464）、生物医药信息平台（2021SR1862397）；开源 AlphaFold2 代码走读 \repo{alphafold2-codecs}{https://github.com/chenxingqiang/Ref-AlphaFold2-Codec}（26 stars）。}\\
+\end{rSubsection}
+
+\begin{rSubsection}{\textbf{AlphaFold Codec：结构预测模型微调框架}}{个人开源项目 · 30 stars}
+{\textbf{持续维护}}{}
+\item {面向 AlphaFold 3 / AlphaFold 2 / Boltz-1 / Boltz-2 的下游任务微调框架：支持 LoRA / Adapter / Head-only / Full 四种策略；只导出 adapter，合并权重需显式确认权重使用条款。 \repo{alphafold-notebooks}{https://github.com/chenxingqiang/alphafold-notebooks}}\\
+\item {AlphaFold 3 官方权重（405 个张量，约 3.68 亿参数）的加载与校验；权重与 LoRA 路径有 {\bf 101 个}单元测试。}\\
+\item {50+ 下游任务配置：结合亲和力、虚拟筛选、ADMET、抗体亲和成熟 / 人源化 / 可开发性、酶工程、PPI、GO / EC 注释、B / T 细胞表位。}\\
+\item {85 本算法 notebook（AlphaFold 2 32 本、AlphaFold 3 23 本、Boltz-1 20 本、Boltz-2 10 本）。}\\
+\end{rSubsection}
+
+\begin{rSubsection}{\textbf{Boltz Service：蛋白质结构预测推理服务}}{个人开源项目 · MIT 许可}
+{\textbf{持续维护}}{}
+\item {把 Boltz-1 / Boltz-2 结构预测模型做成 gRPC 微服务，拆为推理、MSA、训练三个服务：支持多 worker、GPU 加速与模型缓存；Boltz-2 镜像带亲和力预测。 \repo{boltz-service}{https://github.com/chenxingqiang/boltz-service}}\\
+\item {MSA 服务：asyncio 异步处理长任务，Redis 分布式缓存，支持批量序列与任务状态查询；对接 BFD、UniRef90 数据库。}\\
+\item {部署：Docker Hub 预构建镜像（v1 / v2 / slim），Docker Compose 一键启动全套服务；提供 AWS EKS / ECS 与阿里云 Kubernetes 的部署清单、脚本和云监控接入；仓库含 CI 工作流与测试。}\\
+\end{rSubsection}
+
+\begin{rSubsection}{\textbf{ct-DNA 甲基化数据分析：结肠癌早筛标志物定位}}{乐普医疗 · 研发工程师实习}
+{\textbf{2016年3月 - 2017年3月}}{}
+\item {数据：TCGA / GEO 公开基因芯片，约 {\bf 10,000 例}样本。任务：定位 Septin9 基因甲基化位点（结肠癌早期标志物）。}\\
+\item {用途：为液体活检 ct-DNA 临床诊断试剂盒提供标志物筛选依据。}\\
+\end{rSubsection}
+
+\end{rSection}
+
+\begin{rSection}{工作经历}
+
+\begin{rSubsection}{\textbf{AI 编译器 \& 工具链专家，字节跳动}}{杭州，中国}
+{\textbf{编译器 / 集群通信 / Palladium 验证}}{2025年12月10日 - 至今}
+\item {负责存算芯片产品线编译器与 Palladium 仿真验证。实现 {\bf CIM-MLIR}：PyTorch / TensorFlow / ONNX 经 TOSA / StableHLO 映射至 CPU、GPU 与 CIM；代价驱动图划分与 CIMHigh/Mid/Low 三级 IR；用 OR-Tools 分配 Die/L2/L0，生成 config.bin、权重 map.bin、GPU PTX 与 LLVM 主机代码。}\\
+\item {从 0 开发 {\bf CCL 集合通信库}（AllReduce、AllGather、ReduceScatter 及其带类型的 IR 语义），把通信变成编译期可分析、可 Lowering 的对象；配套跨设备运行时（分设备执行器、统一内存、三级缓冲），支撑分布式训练与推理。}\\
+\item {Palladium 验证：编译器输出在仿真器上运行，结合 GDB 在仿真模型、芯片与系统软件层联合调试。}\\
+\end{rSubsection}
+
+\begin{rSubsection}{\textbf{高级 AI 编译器工程师，亿铸智能}}{杭州，中国}
+{\textbf{研发部门}}{2022年9月 - 2025年12月}
+\item {主导 {\bf YiRage 持久化内核}：把端到端 LLM 解码编译为单个常驻 GPU 的持久化超级内核；融合算子（RMSNorm+Linear、GQA）；调度层集成 Triton 与 FlashInfer 内核，多卡扩展验证到 {\bf 8 卡}（NVSHMEM）。 \repo{YiRage}{https://github.com/chenxingqiang/YiRage}}\\
+\item {Llama2-7B、单卡 A100，相对 PyTorch eager 基线端到端延迟缩减 {\bf 1.2×–6.7×}（随 batch 与序列长度变化，batch=1 解码路径收益最大）；GPU 利用率 {\bf +40\%}、显存占用下降 {\bf 25\%}、8 卡吞吐 {\bf 15,000 tokens/s}。申请发明专利 2 项；交付 {\bf 2 个}数据中心客户 PoC。}\\
+\item {负责公司 SoC 的 LLVM 后端 Target 与复杂指令集适配；搭建模型转换与算子级评估流程，将 TVM、ONNX、MLCommons 集成入 {\bf YZlite}，输出 Cycles / MACs 与多芯片基准。 \repo{yzlite}{https://github.com/ReRAM-Labs/yzlite}}\\
+\end{rSubsection}
+
+\begin{rSubsection}{\textbf{隐私保护算法工程师，蓝象智联}}{杭州，中国}
+{\textbf{IT Group}}{2022年1月 - 2022年9月}
+\item {构建基于同态加密的联邦学习平台，落地 {\bf 20+} 金融机构的跨机构建模；原始数据全程不出本地。}\\
+\item {设计 MPC 协议，用于银行风控模型的联合训练与推理，兼顾协议安全性与通信开销；{\bf 8 家}银行参与联合建模。}\\
+\item {开源 \repo{Secret-Learn}{https://github.com/chenxingqiang/Secret-Learn}：sklearn 兼容接口，覆盖联邦学习 / 秘密分享 / 切分学习，JAX 加速，PyPI 发布。申请发明专利 3 项，均已公开。}\\
+\end{rSubsection}
+
+\begin{rSubsection}{\textbf{高级算法工程师，Yalla 集团（纽交所：YALA）}}{杭州，中国}
+{\textbf{数据中心工程组}}{2020年9月 - 2021年9月}
+\item {重构 Yalla 聊天室推荐系统，引入多目标排序；A/B 实验中 7 日留存从 {\bf 42\%} 提升到 {\bf 61\%}。}\\
+\item {构建 Ludo 风控系统，结合实时行为特征与机器学习模型识别异常账号；开发卡牌类游戏 AI（深度强化学习），用于人机对局与匹配填充。}\\
+\end{rSubsection}
+
+\begin{rSubsection}{\textbf{高级算法工程师，格家网络科技}}{杭州，中国}
+{\textbf{搜索推荐工程组}}{2019年3月 - 2020年9月}
+\item {部署 {\bf Klever 模型训练平台}：Kubernetes / Kubeflow，TensorFlow 分布式训练；五个环节——数据接入 $\rightarrow$ 特征样本 $\rightarrow$ 分布式训练 $\rightarrow$ 评估 $\rightarrow$ 模型服务。YouTube-DNN、Deep\&Wide、ESMM、BERT4Rec、SDM 多模型并行迭代；坚持特征离线在线一致、样本可回溯、训练可复现。A/B 测试 CTR {\bf +28\%}、CVR {\bf +35\%}。 \repo{YouTube-DNN-RecSys}{https://github.com/chenxingqiang/YouTube-DNN-RecSys}}\\
+\item {设计多场景推荐架构，融合协同过滤、深度排序模型与商品知识图谱；Flink 近线流与在线服务层，峰值 {\bf 100 万 QPS}、P99 {\bf < 50ms}（大促流量）。}\\
+\end{rSubsection}
+
+\begin{rSubsection}{\textbf{机器学习工程师，便利蜂科技}}{北京，中国}
+{\textbf{数据工程组}}{2017年3月 - 2019年3月}
+\item {Spark / Hadoop 离线数仓与特征回填；构建门店销量预测系统（{\bf 50+} 门店，准确率 {\bf 92\%}），引入格点气象与时空特征。}\\
+\item {在 {\bf 1,000 万+} 行为记录上打通客户身份与购买记录；设计商品识别模型（{\bf 500+} SKU）用于快速结算。}\\
+\end{rSubsection}
+
+\end{rSection}
+
+\begin{rSection}{教育与研究}
+
+{\bf 生物物理学与凝聚态物理博士研究生}（结业，学位答辩中） \hfill {2014年9月 - 2018年7月}\\
+厦门大学，物理与机电工程学院；方向：蛋白质动力学与 QM/MM 仿真
+\\
+{\bf 理论物理学学士} \hfill {2010年9月 - 2014年7月}\\
+厦门大学，物理与机电工程学院
+\\
+{\bf 蛋白质分子动力学仿真与 QM/MM 模型}（厦门大学，国家自然科学基金项目） \hfill {2014年9月 - 2017年3月}\\
+以 QM/MM 方法开展蛋白质动力学仿真与构象分析：激酶自磷酸化体系 QM 区 20 个残基、158 个原子；PCA 构象分析
+
+\end{rSection}
+
+\begin{rSection}{专利、软著与论文}
+ \item {\bf 发明专利 5 项}（3 项已公开）：基于秘密分享的纵向联邦线性支持向量分类方法 \repo{CN114925786A}{https://patents.google.com/patent/CN114925786A/en}；随机森林训练方法及装置 \repo{CN114997345A}{https://patents.google.com/patent/CN114997345A/en}；用于联邦学习的数据处理方法及装置 \repo{CN115130681A}{https://patents.google.com/patent/CN115130681A/en}；另 2 项申请中。{\bf 软件著作权 2 项}：生信工具自动化平台（2021SR2004464）、生物医药信息平台（2021SR1862397）。
+ \item {\bf 论文}：Cai Y, \ldots, Chen X, \ldots\ Conformational dynamics of the essential sensor histidine kinase WalK. {\it Acta Cryst. D}. 2017;73(10):793-803. Ahmad A, Cai Y, Chen X, \ldots\ Conformational dynamics of response regulator RegX3 from {\it M. tuberculosis}. {\it PLoS ONE}. 2015;10(7):e0133889. Xia H, Chen X, \ldots\ Chiral discrimination of amino acid enantiomers with Cu2+. {\it Sensors Actuators B}. 2018;254:44-51. Chen Y, \ldots, Chen X, \ldots\ Ca2+ blips and puff amplitudes. {\it Phys. Rev. E}. 2016;94(2):022411.
+\end{rSection}
+
+\begin{rSection}{开源项目}
+{\small 除非另注，均位于 \nolinkurl{github.com/chenxingqiang}。}
+\begin{itemize}[leftmargin=0.6em, itemsep=0.1em]
+  \item {\bf alphafold-notebooks}（30 stars）：AlphaFold / Boltz 微调框架与 notebook。{\bf alphafold2-codecs}（26 stars）：AlphaFold2 代码走读。{\bf boltz-service}：结构预测推理服务。
+  \item {\bf Secret-Learn}：隐私保护机器学习（联邦学习 / 秘密分享 / 切分学习），PyPI 发布。{\bf YiRage}：LLM 持久化内核编译器与运行时。
+  \item {\bf TraceSmith}：跨 CUDA / ROCm / Metal / MACA / Ascend 的 GPU 性能剖析，PyPI 发布。{\bf JAX-sklearn}：sklearn 兼容 + JAX 加速，13,058 项测试通过。{\bf YouTube-DNN-RecSys}（60 stars）：TensorFlow + Spark 召回排序参考实现。OpenModels Community 发起人。
+\end{itemize}
+\end{rSection}
+
+\begin{rSection}{获奖}
+ \item {\bf 二等奖}，第八届 CCF 开源创新大赛 · GPU 算子优化挑战赛（2025）；{\bf 国家一等奖}，全国大学生数学建模竞赛（2012）；{\bf Meritorious Winner}，北美大学生数学建模竞赛（2013）；全球 {\bf 第 6 名}，国际太阳能十项全能竞赛（2013）；IEEE ICDM 全球气象 AI 挑战赛第 57 名（共 1739 队，2018）。
+\end{rSection}
+
+\end{document}

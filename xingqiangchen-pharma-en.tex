@@ -1,0 +1,157 @@
+% Xingqiang Chen - resume for AI drug-discovery data platform roles (English)
+% Content follows the "ATH Data Platform Expert / Lead (AI Drug Discovery)" deck; existing resumes are left untouched.
+% Build: xelatex xingqiangchen-pharma-en.tex (run twice for links)
+
+\documentclass{resume}
+
+\usepackage{enumitem}
+\usepackage[left=0.55in,top=0.45in,right=0.55in,bottom=0.5in]{geometry}
+\usepackage{array}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{20,80,150}
+\usepackage{url}
+\usepackage[colorlinks=true,urlcolor=linkblue,linkcolor=linkblue,breaklinks=true]{hyperref}
+\newcommand{\repo}[2]{\href{#2}{\small\nolinkurl{#1}}}
+\renewcommand{\baselinestretch}{1}
+
+\name{Xingqiang Chen}
+\address{Hangzhou, China}
+\address{+86 150-0133-4125 \\ joy6677@outlook.com \\ github.com/chenxingqiang}
+
+\begin{document}
+
+\begin{rSection}{Objective}
+{Applying for {\bf ATH Data Platform Expert / Lead (AI Drug Discovery)}: data platforms for AI drug discovery $\cdot$ model training and inference platforms $\cdot$ multi-site data collaboration.}
+\end{rSection}
+
+\begin{rSection}{Summary}
+{Trained in theoretical physics and biophysics; I have built an AI drug-discovery data platform, ten-million-record data pipelines, a training platform and an LLM inference compiler. Five capabilities map onto this role:}
+\begin{itemize}[leftmargin=0.6em, itemsep=0.1em]
+  \item {\bf Pipeline stages}: owned the algorithm data platform at BioMap and the evaluation pipeline for AlphaFold-class models feeding drug design; maintain an open-source AlphaFold / Boltz fine-tuning framework and inference service.
+  \item {\bf Data organization}: batch, stream and serving layers kept apart; {\bf 10M+} records, peak {\bf 1M QPS}, P99 {\bf < 50ms}.
+  \item {\bf Model training}: deployed the Klever training platform (K8s / Kubeflow, distributed TensorFlow); A/B tests gave CTR {\bf +28\%} and CVR {\bf +35\%}.
+  \item {\bf Model inference}: YiRage compiles LLM inference into persistent kernels, cutting Llama2-7B latency {\bf 1.2x-6.7x} versus PyTorch eager (single A100).
+  \item {\bf Multi-site compliance}: federated learning at {\bf 20+} institutions, MPC with {\bf 8} banks; {\bf 5} invention patents (3 published).
+\end{itemize}
+\end{rSection}
+
+\begin{rSection}{Core Skills}
+ \item {\bf Drug-discovery and biological data}: sequence / MSA / PDB structure data; public omics arrays (TCGA / GEO); literature and functional annotation; model evaluation. {\bf Data platform and governance}: Spark, Flink, Hadoop; shared data schema; metadata, versioning, lineage and quality reports; versioned features and samples.
+ \item {} {\bf Model training and inference}: PyTorch, TensorFlow, ONNX; Kubernetes / Kubeflow; Transformers, KV-Cache, quantization, batching and scheduling; gRPC, Docker, K8s deployment. {\bf Multi-site collaboration}: HE federated learning, MPC, secret sharing.
+ \item {\bf Compilers and heterogeneous compute}: MLIR, LLVM backends, TVM, operator fusion, cost modelling, auto-tuning; Palladium emulation. {\bf Languages}: Python, C++ (primary); CUDA, Java, Scala, Go.
+\end{rSection}
+
+\begin{rSection}{Drug-Discovery Pipeline Coverage}
+{\small
+\begin{tabular}{@{}p{1.0in}p{1.6in}p{1.3in}p{2.75in}@{}}
+\hline
+{\bf Stage} & {\bf Data} & {\bf Models} & {\bf My experience} \\ \hline
+Target discovery & Genomes, literature, omics & NER, graph models & Functional annotation toolchain (BioMap) \\
+Structure prediction & Sequences, MSA, PDB & AlphaFold-class models & Data platform, evaluation pipeline, fine-tuning framework \\
+Molecule generation & SMILES, reaction data & Generative models & Not built \\
+ADMET & Compounds, assay data & GNN, tabular models & Task config only; not validated in production \\
+Synthesis and assays & Lab records, ELN & Rules more than ML & Not built \\
+Assay data return & Assay results, labels & Feature store, versioning & Data platform: schema, processing, retrieval \\
+\hline
+\end{tabular}}
+\end{rSection}
+
+\begin{rSection}{AI Drug-Discovery Projects}
+
+\begin{rSubsection}{\textbf{Algorithm Data Platform and Structure-Prediction Evaluation Pipeline}}{BioMap $\cdot$ Staff Algorithms Engineer (T7)}
+{\textbf{Sep. 2021 - Dec. 2021}}{}
+\item {Connected sequence, structure, omics and literature-annotation sources in one platform: shared data schema, processing pipelines and a retrieval framework used by the bioinformatics toolchain and prediction system.}\\
+\item {Set up the evaluation pipeline for AlphaFold-class models: sequence $\rightarrow$ MSA $\rightarrow$ prediction $\rightarrow$ structure validation $\rightarrow$ quality scoring, feeding downstream drug design; integrated the toolchain (sequence analysis, functional annotation, prediction, validation) behind one entry point. Output: two registered software copyrights (2021SR2004464, 2021SR1862397); open-sourced an AlphaFold2 code walkthrough \repo{alphafold2-codecs}{https://github.com/chenxingqiang/Ref-AlphaFold2-Codec} (26 stars).}\\
+\end{rSubsection}
+
+\begin{rSubsection}{\textbf{AlphaFold Codec: Fine-Tuning Framework for Structure-Prediction Models}}{Personal open-source project $\cdot$ 30 stars}
+{\textbf{Ongoing}}{}
+\item {Fine-tuning framework for AlphaFold 3 / AlphaFold 2 / Boltz-1 / Boltz-2 on downstream tasks: LoRA / Adapter / Head-only / Full strategies; exports adapters only, merged weights need explicit acknowledgement of the terms. \repo{alphafold-notebooks}{https://github.com/chenxingqiang/alphafold-notebooks}}\\
+\item {Loading and validation of the official AlphaFold 3 weights (405 tensors, about 368M parameters); {\bf 101} unit tests cover the weights and LoRA paths.}\\
+\item {Task configurations for 50+ downstream tasks: binding affinity, virtual screening, ADMET, antibody optimization, enzyme engineering, PPI, GO / EC annotation, epitopes; 85 algorithm notebooks across AlphaFold 2, AlphaFold 3, Boltz-1 and Boltz-2.}\\
+\end{rSubsection}
+
+\begin{rSubsection}{\textbf{Boltz Service: Inference Service for Protein Structure Prediction}}{Personal open-source project $\cdot$ MIT licence}
+{\textbf{Ongoing}}{}
+\item {Packaged Boltz-1 / Boltz-2 structure prediction as gRPC microservices, split into inference, MSA and training services: multiple workers, GPU acceleration and model caching; Boltz-2 adds affinity prediction. \repo{boltz-service}{https://github.com/chenxingqiang/boltz-service}}\\
+\item {MSA service: asyncio for long-running jobs, Redis distributed caching, batch sequences and job-status queries; runs against BFD and UniRef90.}\\
+\item {Deployment: pre-built Docker Hub images (v1 / v2 / slim), Docker Compose for the full stack, AWS EKS / ECS and Alibaba Cloud Kubernetes manifests with cloud monitoring; CI workflows and tests.}\\
+\end{rSubsection}
+
+\begin{rSubsection}{\textbf{ct-DNA Methylation Analysis: Locating an Early Colorectal-Cancer Marker}}{Lepu Medical $\cdot$ R\&D Engineer Intern}
+{\textbf{Mar. 2016 - Mar. 2017}}{}
+\item {Analysed about {\bf 10,000} public gene-chip samples (TCGA / GEO) to localize Septin9 methylation sites, an early colorectal-cancer marker, for biomarker selection in a liquid-biopsy ct-DNA diagnostic kit.}\\
+\end{rSubsection}
+
+\end{rSection}
+
+\begin{rSection}{Experience}
+
+\begin{rSubsection}{\textbf{AI Compiler \& Toolchain Expert, ByteDance}}{Hangzhou, China}
+{\textbf{Compiler / Collective Communication / Palladium Verification}}{Dec. 10, 2025 - Present}
+\item {Own the product-line compiler and Palladium emulation for a CIM chip. Implemented {\bf CIM-MLIR}: PyTorch / TensorFlow / ONNX lowered via TOSA / StableHLO to CPU, GPU and CIM; cost-driven graph partition with the CIMHigh/Mid/Low IR; OR-Tools for Die/L2/L0 allocation; emits config.bin, map.bin, GPU PTX and LLVM host code.}\\
+\item {Built the {\bf CCL collective communication library} from zero (AllReduce, AllGather, ReduceScatter with typed IR semantics), making communication analysable and lowerable at compile time, plus a cross-device runtime (per-device executors, unified memory, triple buffering).}\\
+\end{rSubsection}
+
+\begin{rSubsection}{\textbf{Senior AI Compiler Engineer, Yizhu Tech Ltd.}}{Hangzhou, China}
+{\textbf{R\&D Department}}{Sep. 2022 - Dec. 2025}
+\item {Led {\bf YiRage Persistent Kernel}: compiles end-to-end LLM decode into one persistent mega-kernel resident on the GPU; fused operators (RMSNorm+Linear, GQA); scheduling layer with Triton and FlashInfer kernels, validated on {\bf 8} devices (NVSHMEM). \repo{YiRage}{https://github.com/chenxingqiang/YiRage}}\\
+\item {On Llama2-7B, single A100, latency gain of {\bf 1.2x-6.7x} over PyTorch eager (varies with batch and sequence length; largest on the batch=1 decode path); GPU utilisation {\bf +40\%}, GPU memory down {\bf 25\%}, {\bf 15,000 tokens/s} on 8 GPUs. Filed 2 patents; delivered into {\bf 2} datacenter PoCs.}\\
+\item {Owned the LLVM backend Target and complex-ISA support for the in-house SoC; integrated TVM, ONNX and MLCommons into {\bf YZlite} for model conversion and operator-level evaluation (Cycles / MACs). \repo{yzlite}{https://github.com/ReRAM-Labs/yzlite}}\\
+\end{rSubsection}
+
+\begin{rSubsection}{\textbf{Privacy-preserving Algorithms Engineer, Trustbe}}{Hangzhou, China}
+{\textbf{IT Group}}{Jan. 2022 - Sep. 2022}
+\item {Built a homomorphic-encryption federated learning platform at {\bf 20+} financial institutions, and MPC protocols for joint training and inference of bank risk models with {\bf 8} banks; raw data never leaves the site.}\\
+\item {Open-sourced \repo{Secret-Learn}{https://github.com/chenxingqiang/Secret-Learn}: sklearn-compatible API across federated learning, secret sharing and split learning, JAX-accelerated, on PyPI. Filed 3 invention patents, all published.}\\
+\end{rSubsection}
+
+\begin{rSubsection}{\textbf{Senior Algorithms Engineer, Yalla Group (NYSE: YALA)}}{Hangzhou, China}
+{\textbf{Data Center Engineering Group}}{Sep. 2020 - Sep. 2021}
+\item {Rebuilt the ChatRooms recommender with multi-objective ranking; A/B tests raised 7-day retention from {\bf 42\%} to {\bf 61\%}. Built Ludo risk control from real-time behaviour features and ML models, and a card-game AI with deep RL.}\\
+\end{rSubsection}
+
+\begin{rSubsection}{\textbf{Senior Algorithms Engineer, Gejia Network Tech}}{Hangzhou, China}
+{\textbf{Search \& Recommendation Engineering Group}}{Mar. 2019 - Sep. 2020}
+\item {Deployed the {\bf Klever training platform}: Kubernetes / Kubeflow with distributed TensorFlow; five stages from data ingestion and features to training, evaluation and serving. Iterated YouTube-DNN, Deep\&Wide, ESMM, BERT4Rec and SDM in parallel, with offline-online feature consistency and reproducible runs. A/B tests gave CTR {\bf +28\%} and CVR {\bf +35\%}. \repo{YouTube-DNN-RecSys}{https://github.com/chenxingqiang/YouTube-DNN-RecSys}}\\
+\item {Designed multi-scenario ranking with collaborative filtering, deep ranking models and a product knowledge graph; Flink stream and serving layers carried a peak of {\bf 1M QPS} at P99 {\bf < 50ms} through promotional traffic.}\\
+\end{rSubsection}
+
+\begin{rSubsection}{\textbf{Machine Learning Engineer, Bianlifeng Tech}}{Beijing, China}
+{\textbf{Data Engineering Group}}{Mar. 2017 - Mar. 2019}
+\item {Spark / Hadoop offline warehouse and feature backfill; store-level sales forecasting across {\bf 50+} stores at {\bf 92\%} accuracy; customer identity linkage over {\bf 10M+} events; product recognition for {\bf 500+} SKUs in fast checkout.}\\
+\end{rSubsection}
+
+\end{rSection}
+
+\begin{rSection}{Education \& Research}
+
+{\bf Doctoral Studies in Biophysics and Condensed Matter} (certificate of completion; degree defense in progress) \hfill {Sep. 2014 - Jul. 2018}\\
+Xiamen University, Department of Physics and Engineering; protein dynamics and QM/MM simulation
+\\
+{\bf B.S. in Theoretical Physics} \hfill {Sep. 2010 - Jul. 2014}\\
+Xiamen University, Department of Physics and Engineering
+\\
+{\bf QM/MM Protein Dynamics Simulation}, Xiamen University (China National Funds) \hfill {Sep. 2014 - Mar. 2017}\\
+QM/MM protein dynamics and conformational analysis on a kinase autophosphorylation system (20-residue, 158-atom QM region), with PCA
+
+\end{rSection}
+
+\begin{rSection}{Patents, Software Copyrights and Publications}
+ \item {\bf 5 invention patents} (3 published): secret-sharing-based vertical federated linear SVM \repo{CN114925786A}{https://patents.google.com/patent/CN114925786A/en}; random forest training method and apparatus \repo{CN114997345A}{https://patents.google.com/patent/CN114997345A/en}; federated-learning data processing method and apparatus \repo{CN115130681A}{https://patents.google.com/patent/CN115130681A/en}; 2 more filed. {\bf 2 software copyrights} (2021SR2004464, 2021SR1862397).
+ \item {\bf Publications}: Cai Y, \ldots, Chen X, \ldots\ Conformational dynamics of the essential sensor histidine kinase WalK. {\it Acta Cryst. D}. 2017;73(10):793-803. Ahmad A, Cai Y, Chen X, \ldots\ Conformational dynamics of response regulator RegX3 from {\it M. tuberculosis}. {\it PLoS ONE}. 2015;10(7):e0133889. Xia H, Chen X, \ldots\ Chiral discrimination of amino acid enantiomers with Cu2+. {\it Sensors Actuators B}. 2018;254:44-51. Chen Y, \ldots, Chen X, \ldots\ Ca2+ blips and puff amplitudes. {\it Phys. Rev. E}. 2016;94(2):022411.
+\end{rSection}
+
+\begin{rSection}{Open Source}
+{\small \nolinkurl{github.com/chenxingqiang} unless noted.}
+\begin{itemize}[leftmargin=0.6em, itemsep=0.1em]
+  \item {\bf alphafold-notebooks} (30 stars): AlphaFold / Boltz fine-tuning framework. {\bf alphafold2-codecs} (26 stars): AlphaFold2 code walkthrough. {\bf boltz-service}: structure-prediction inference service.
+  \item {\bf Secret-Learn}: privacy-preserving ML (federated learning / secret sharing / split learning), PyPI. {\bf YiRage}: LLM persistent-kernel compiler and runtime. {\bf TraceSmith}: GPU profiling across CUDA / ROCm / Metal / MACA / Ascend, on PyPI. {\bf JAX-sklearn}: sklearn-compatible API on JAX, 13,058 tests passing. {\bf YouTube-DNN-RecSys} (60 stars). Founder of OpenModels Community.
+\end{itemize}
+\end{rSection}
+
+\begin{rSection}{Awards}
+ \item {\bf Second Prize}, 8th CCF Open Source Innovation Competition, GPU Operator Optimization Challenge (2025). {\bf National First Prize}, CUMCM (2012); {\bf Meritorious Winner}, MCM (2013); {\bf 6th} worldwide, Solar Decathlon (2013); IEEE ICDM Meteorological AI Challenge: ranks 57 and 32 of 1739 teams (2018).
+\end{rSection}
+
+\end{document}
